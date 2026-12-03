@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Color and underline utilities</title>
+	<style>
+		:root {
+			color-scheme: light dark;
+			--fg: #212529;
+			--fg-emphasis: #111418;
+			--fg-contrast: #fff;
+			--bg: #fff;
+			--bg-subtle: #f1f3f5;
+			--bg-muted: #e9ecef;
+			--link-color: #0d6efd;
+			--underline-color: currentColor;
+			--border-width: 1px;
+			--gradient: linear-gradient(135deg, #0d6efd, #6f42c1);
+			font: 16px/1.5 system-ui, sans-serif;
+		}
+
+		body { margin: 0; padding: 2rem; background: var(--bg); color: var(--fg); }
+		main { max-width: 52rem; margin: auto; }
+		.demo { padding: 1rem; border-radius: .5rem; }
+
+		/* Foreground color utilities */
+		.fg-primary { --fg: #0d6efd; color: var(--fg); }
+		.fg-secondary { --fg: #6c757d; color: var(--fg); }
+		.fg-success { --fg: #198754; color: var(--fg); }
+		.fg-danger { --fg: #dc3545; color: var(--fg); }
+		.fg-warning { --fg: #664d03; color: var(--fg); }
+		.fg-info { --fg: #087990; color: var(--fg); }
+		.fg-reset { --fg: inherit; color: var(--fg); }
+		.fg-emphasis-primary { --fg: #0a58ca; color: var(--fg); }
+		.fg-emphasis-secondary { --fg: #495057; color: var(--fg); }
+		.fg-emphasis-success { --fg: #146c43; color: var(--fg); }
+		.fg-emphasis-danger { --fg: #b02a37; color: var(--fg); }
+		.fg-emphasis-warning { --fg: #997404; color: var(--fg); }
+		.fg-emphasis-info { --fg: #055160; color: var(--fg); }
+		.fg-contrast-light { --fg: #fff; color: var(--fg); }
+		.fg-contrast-dark { --fg: #212529; color: var(--fg); }
+
+		/* Opacity utilities */
+		.fg-25 { color: color-mix(in srgb, var(--fg) 25%, transparent); }
+		.fg-50 { color: color-mix(in srgb, var(--fg) 50%, transparent); }
+		.fg-75 { color: color-mix(in srgb, var(--fg) 75%, transparent); }
+		.bg-primary { --bg: #0d6efd; background-color: var(--bg); }
+		.bg-secondary { --bg: #6c757d; background-color: var(--bg); }
+		.bg-success { --bg: #198754; background-color: var(--bg); }
+		.bg-danger { --bg: #dc3545; background-color: var(--bg); }
+		.bg-warning { --bg: #ffc107; background-color: var(--bg); }
+		.bg-info { --bg: #0dcaf0; background-color: var(--bg); }
+		.bg-subtle-primary { --bg: #cfe2ff; background-color: var(--bg); }
+		.bg-subtle-success { --bg: #d1e7dd; background-color: var(--bg); }
+		.bg-subtle-danger { --bg: #f8d7da; background-color: var(--bg); }
+		.bg-muted-primary { --bg: #9ec5fe; background-color: var(--bg); }
+		.bg-muted-secondary { --bg: #ced4da; background-color: var(--bg); }
+		.bg-25 { background-color: color-mix(in srgb, var(--bg) 25%, transparent); }
+		.bg-50 { background-color: color-mix(in srgb, var(--bg) 50%, transparent); }
+		.bg-75 { background-color: color-mix(in srgb, var(--bg) 75%, transparent); }
+
+		/* Link hover opacity */
+		.link-25:hover { color: color-mix(in srgb, var(--link-color) 25%, transparent); }
+		.link-50:hover { color: color-mix(in srgb, var(--link-color) 50%, transparent); }
+		.link-75:hover { color: color-mix(in srgb, var(--link-color) 75%, transparent); }
+
+		/* Underline utilities */
+		.underline-primary { --underline-color: #0d6efd; text-decoration-color: var(--underline-color); }
+		.underline-success { --underline-color: #198754; text-decoration-color: var(--underline-color); }
+		.underline-danger { --underline-color: #dc3545; text-decoration-color: var(--underline-color); }
+		.underline-offset-1:hover { text-underline-offset: .125em; }
+		.underline-offset-2:hover { text-underline-offset: .25em; }
+		.underline-offset-3:hover { text-underline-offset: .375em; }
+		.underline-opacity-25:hover { text-decoration-color: color-mix(in srgb, var(--underline-color, currentColor) 25%, transparent); }
+		.underline-opacity-50:hover { text-decoration-color: color-mix(in srgb, var(--underline-color, currentColor) 50%, transparent); }
+		.underline-opacity-75:hover { text-decoration-color: color-mix(in srgb, var(--underline-color, currentColor) 75%, transparent); }
+		.underline-thickness-1:hover { text-decoration-thickness: 1px; }
+		.underline-thickness-2:hover { text-decoration-thickness: 2px; }
+		.underline-thickness-3:hover { text-decoration-thickness: 3px; }
+		.underline-thickness-4:hover { text-decoration-thickness: 4px; }
+		.underline-thickness-5:hover { text-decoration-thickness: 5px; }
+
+		/* Coordinated theme utilities */
+		.theme-primary { --theme-bg: #0d6efd; --theme-bg-subtle: #cfe2ff; --theme-bg-muted: #9ec5fe; --theme-fg: #084298; --theme-fg-emphasis: #052c65; --theme-contrast: #fff; --theme-border: #6ea8fe; }
+		.theme-success { --theme-bg: #198754; --theme-bg-subtle: #d1e7dd; --theme-bg-muted: #a3cfbb; --theme-fg: #146c43; --theme-fg-emphasis: #0a3622; --theme-contrast: #fff; --theme-border: #75b798; }
+		.theme-danger { --theme-bg: #dc3545; --theme-bg-subtle: #f8d7da; --theme-bg-muted: #f1aeb5; --theme-fg: #b02a37; --theme-fg-emphasis: #58151c; --theme-contrast: #fff; --theme-border: #ea868f; }
+		.theme-contrast { background-color: var(--theme-bg); color: var(--theme-contrast); }
+		.theme-subtle { background-color: var(--theme-bg-subtle); color: var(--theme-fg); }
+		.theme-muted { background-color: var(--theme-bg-muted); color: var(--theme-fg-emphasis); }
+		.theme-border { border: var(--border-width) solid var(--theme-border); }
+		.bg-gradient { background-image: var(--gradient); color: #fff; }
+		.color-scheme-light { color-scheme: light; }
+		.color-scheme-dark { color-scheme: dark; }
+		.color-scheme-auto { color-scheme: light dark; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1 class="fg-emphasis-primary">Color utilities</h1>
+		<p><span class="fg-success">Foreground color</span> and <span class="fg-50">foreground opacity</span>.</p>
+		<p><a class="link-50 underline-primary underline-offset-2 underline-thickness-2" href="#example">Hover link opacity and underline</a></p>
+		<div class="demo bg-subtle-primary theme-border">Subtle background with a theme border.</div>
+		<p class="demo theme-primary theme-contrast">Theme contrast</p>
+		<p class="demo theme-success theme-subtle">Theme subtle</p>
+		<p class="demo theme-danger theme-muted">Theme muted</p>
+		<p class="demo bg-gradient">Gradient background</p>
+	</main>
+</body>
+</html>

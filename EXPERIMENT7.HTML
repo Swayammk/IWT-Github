@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Registration Form</title>
+</head>
+
+<body>
+
+    <h1>Student Registration Form</h1>
+
+    <form>
+
+        <!-- Student Name -->
+        <label>Student Name:</label>
+        <input type="text"
+               name="name"
+               required
+               minlength="3"
+               maxlength="30"
+               pattern="[A-Za-z ]+"
+               placeholder="Enter your name">
+
+        <br><br>
+
+        <!-- Email -->
+        <label>Email:</label>
+        <input type="email"
+               name="email"
+               required
+               placeholder="Enter your email">
+
+        <br><br>
+
+        <!-- Password -->
+        <label>Password:</label>
+        <input type="password"
+               name="password"
+               required
+               minlength="6"
+               maxlength="15"
+               placeholder="Enter password">
+
+        <br><br>
+
+        <!-- Age -->
+        <label>Age:</label>
+        <input type="number"
+               name="age"
+               required
+               min="17"
+               max="30">
+
+        <br><br>
+
+        <!-- Mobile Number -->
+        <label>Mobile Number:</label>
+        <input type="tel"
+               name="mobile"
+               required
+               pattern="[0-9]{10}"
+               maxlength="10"
+               placeholder="Enter 10 digit number">
+
+        <br><br>
+
+        <!-- Gender -->
+        <label>Gender:</label>
+
+        <input type="radio"
+               name="gender"
+               value="male"
+               required>
+        Male
+
+        <input type="radio"
+               name="gender"
+               value="female">
+        Female
+
+        <br><br>
+
+        <!-- Hobbies -->
+        <label>Hobbies:</label>
+
+        <input type="checkbox" name="hobby" value="sports">
+        Sports
+
+        <input type="checkbox" name="hobby" value="music">
+        Music
+
+        <input type="checkbox" name="hobby" value="reading">
+        Reading
+
+        <br><br>
+
+        <!-- Course -->
+        <label>Course:</label>
+
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option value="bca">BCA</option>
+            <option value="bsc">B.Sc. Computer Science</option>
+            <option value="mca">MCA</option>
+            <option value="btech">B.Tech</option>
+        </select>
+
+        <br><br>
+
+        <!-- Address -->
+        <label>Address:</label>
+        <br>
+
+        <textarea name="address"
+                  rows="5"
+                  cols="30"
+                  required
+                  minlength="10"
+                  maxlength="100"
+                  placeholder="Enter your address"></textarea>
+
+        <br><br>
+
+        <!-- Date of Birth -->
+        <label>Date of Birth:</label>
+        <input type="date"
+               name="dob"
+               required>
+
+        <br><br>
+
+        <!-- Submit and Reset -->
+        <input type="submit" value="Register">
+
+        <input type="reset" value="Clear">
+
+    </form>
+
+</body>
+
+</html>

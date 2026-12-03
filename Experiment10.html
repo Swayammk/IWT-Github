@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Accessible college student portal for courses, attendance, announcements and student feedback.">
+
+<title>Accessible College Student Portal</title>
+
+<style>
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #202c3b;
+    line-height: 1.6;
+}
+
+/* Keyboard accessibility */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: #ffffff;
+    color: #173b70;
+    padding: 12px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* Header */
+header {
+    background: #173b70;
+    color: white;
+    padding: 22px 6%;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+/* Navigation */
+nav {
+    background: #24528d;
+    padding: 15px 6%;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px;
+    display: inline-block;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: #ffe08a;
+}
+
+/* Visible focus for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #e69b00;
+    outline-offset: 4px;
+}
+
+/* Main container */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 35px;
+    scroll-margin-top: 20px;
+}
+
+/* Welcome section */
+.welcome {
+    background: #24528d;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+/* Section headings */
+h2 {
+    color: #173b70;
+    margin-bottom: 18px;
+}
+
+.welcome h2 {
+    color: white;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+article {
+    background: white;
+    padding: 22px;
+    border: 1px solid #d5deeb;
+    border-radius: 10px;
+}
+
+article h3 {
+    color: #173b70;
+    margin-bottom: 10px;
+}
+
+article p {
+    color: #45566c;
+}
+
+/* Buttons */
+button {
+    background: #174f91;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #103765;
+}
+
+/* Announcements */
+.announcement {
+    background: white;
+    border-left: 5px solid #245da0;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+/* Form */
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #d5deeb;
+    max-width: 650px;
+}
+
+.form-box label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.required {
+    color: #a32121;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #75859b;
+    border-radius: 6px;
+    font-size: 16px;
+    background: white;
+    color: #202c3b;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.help-text {
+    font-size: 14px;
+    color: #45566c;
+    margin-top: 5px;
+}
+
+/* Feedback messages */
+#feedbackMessage {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 6px;
+    display: none;
+}
+
+.success {
+    display: block !important;
+    background: #e2f5e9;
+    color: #14532d;
+    border: 1px solid #267344;
+}
+
+.error {
+    display: block !important;
+    background: #fff0f0;
+    color: #8b1e1e;
+    border: 1px solid #a32121;
+}
+
+/* Footer */
+footer {
+    background: #173b70;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Responsive design */
+@media(max-width:600px) {
+    header {
+        padding: 18px;
+    }
+
+    nav {
+        padding: 12px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .welcome {
+        padding: 20px;
+    }
+}
+
+/* Respect reduced-motion preference */
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Skip navigation link -->
+<a class="skip-link" href="#main-content">
+    Skip to main content
+</a>
+
+<!-- Semantic header -->
+<header>
+    <h1>College Student Portal</h1>
+    <p>Welcome to your accessible student dashboard.</p>
+</header>
+
+<!-- Accessible navigation -->
+<nav aria-label="Main navigation">
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">My Courses</a></li>
+        <li><a href="#attendance">Attendance</a></li>
+        <li><a href="#announcements">Announcements</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+    </ul>
+</nav>
+
+<!-- Main content -->
+<main id="main-content" tabindex="-1">
+
+    <!-- Welcome section -->
+    <section id="home" class="welcome"
+             aria-labelledby="welcome-heading">
+
+        <h2 id="welcome-heading">
+            Welcome to Your Student Dashboard!
+        </h2>
+
+        <p>
+            Access your courses, academic records,
+            college announcements and student services
+            easily from one place.
+        </p>
+
+    </section>
+
+    <!-- Course section -->
+    <section id="courses" aria-labelledby="courses-heading">
+
+        <h2 id="courses-heading">My Courses</h2>
+
+        <div class="cards">
+
+            <article>
+                <h3>Web Development</h3>
+                <p>Learn HTML, CSS and JavaScript.</p>
+                <button type="button"
+                        onclick="showMessage('Web Development selected.')">
+                    View Course
+                </button>
+            </article>
+
+            <article>
+                <h3>Programming in C</h3>
+                <p>Learn programming fundamentals.</p>
+                <button type="button"
+                        onclick="showMessage('Programming in C selected.')">
+                    View Course
+                </button>
+            </article>
+
+            <article>
+                <h3>Database Management</h3>
+                <p>Study SQL and database concepts.</p>
+                <button type="button"
+                        onclick="showMessage('Database Management selected.')">
+                    View Course
+                </button>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Attendance section -->
+    <section id="attendance"
+             aria-labelledby="attendance-heading">
+
+        <h2 id="attendance-heading">Attendance Details</h2>
+
+        <article>
+            <h3>Overall Attendance</h3>
+            <p>Your current attendance is 85%.</p>
+
+            <label for="attendanceProgress">
+                Attendance: 85%
+            </label>
+
+            <progress id="attendanceProgress"
+                      value="85" max="100">
+                85%
+            </progress>
+
+        </article>
+
+    </section>
+
+    <!-- Announcements -->
+    <section id="announcements"
+             aria-labelledby="announcements-heading">
+
+        <h2 id="announcements-heading">
+            Latest Announcements
+        </h2>
+
+        <article class="announcement">
+            <h3>Examination Notice</h3>
+            <p>Semester examination dates will be announced soon.</p>
+        </article>
+
+        <article class="announcement">
+            <h3>Assignment Submission</h3>
+            <p>Submit your assignments before the deadline.</p>
+        </article>
+
+        <article class="announcement">
+            <h3>College Cultural Fest</h3>
+            <p>Registration for the annual cultural fest is open.</p>
+        </article>
+
+    </section>
+
+    <!-- Feedback form -->
+    <section id="feedback"
+             aria-labelledby="feedback-heading">
+
+        <h2 id="feedback-heading">
+            Student Feedback Form
+        </h2>
+
+        <div class="form-box">
+
+            <form id="feedbackForm">
+
+                <label for="studentName">
+                    Student Name
+                    <span class="required">(Required)</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    autocomplete="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="email">
+                    Email Address
+                    <span class="required">(Required)</span>
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="Enter your email address"
+                    aria-describedby="emailHelp"
+                    required
+                >
+
+                <p id="emailHelp" class="help-text">
+                    Enter a valid email address.
+                </p>
+
+                <label for="category">
+                    Feedback Category
+                </label>
+
+                <select id="category" name="category" required>
+                    <option value="">Choose a category</option>
+                    <option value="Academics">Academics</option>
+                    <option value="Library">Library</option>
+                    <option value="Facilities">Campus Facilities</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="message">
+                    Your Feedback
+                    <span class="required">(Required)</span>
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Write your feedback here"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Submit Feedback
+                </button>
+
+                <!-- Screen-reader friendly feedback -->
+                <div id="feedbackMessage"
+                     role="status"
+                     aria-live="polite"
+                     aria-atomic="true">
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Semantic footer -->
+<footer>
+    <p>
+        © 2026 College Student Portal.
+        All Rights Reserved.
+    </p>
+    <p>Accessible and Student-Friendly Website.</p>
+</footer>
+
+<script>
+
+// Display accessible messages
+function showMessage(message) {
+    alert(message);
+}
+
+// Feedback form validation and response
+document.getElementById("feedbackForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("studentName").value.trim();
+
+    const response =
+        document.getElementById("feedbackMessage");
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    response.textContent =
+        "Thank you, " + name +
+        "! Your feedback has been submitted successfully.";
+
+    response.className = "success";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
